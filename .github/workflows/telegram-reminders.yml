@@ -16,10 +16,16 @@ jobs:
   dispatch:
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        site:
+          - https://closeby-notebook-k7m4.finiterose64.chatgpt.site
+          - https://gryaz-rpg-club.finiterose64.chatgpt.site
     steps:
       - name: Deliver due reminders
         env:
-          REMINDER_SITE: https://closeby-notebook-k7m4.finiterose64.chatgpt.site
+          REMINDER_SITE: ${{ matrix.site }}
         run: |
           node --input-type=module <<'NODE'
           const site=process.env.REMINDER_SITE;
@@ -33,3 +39,4 @@ jobs:
           if(!response.ok)throw Error('Reminder dispatcher returned '+response.status);
           console.log(JSON.stringify(await response.json()));
           NODE
+
